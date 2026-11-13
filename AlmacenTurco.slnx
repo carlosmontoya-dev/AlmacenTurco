@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AlmacenTurco.API/AlmacenTurco.API.csproj" />
+  <Project Path="AlmacenTurco.Data/AlmacenTurco.Data.csproj" />
+  <Project Path="AlmacenTurco.Desktop/AlmacenTurco.Desktop.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+@AlmacenTurco.API_HostAddress = http://localhost:5143
+
+GET {{AlmacenTurco.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
