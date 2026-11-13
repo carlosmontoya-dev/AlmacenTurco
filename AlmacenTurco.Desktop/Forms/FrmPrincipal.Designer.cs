@@ -1,4 +1,4 @@
-﻿namespace AlmacenTurco.Desktop
+﻿namespace AlmacenTurco.Desktop.Forms
 {
     partial class FrmPrincipal
     {
@@ -34,7 +34,7 @@
             salirToolStripMenuItem = new ToolStripMenuItem();
             mnuGestion = new ToolStripMenuItem();
             mnuArticulos = new ToolStripMenuItem();
-            clientesToolStripMenuItem = new ToolStripMenuItem();
+            mnuClientes = new ToolStripMenuItem();
             ventasToolStripMenuItem = new ToolStripMenuItem();
             facturarToolStripMenuItem = new ToolStripMenuItem();
             statusStrip1 = new StatusStrip();
@@ -73,7 +73,7 @@
             // 
             // mnuGestion
             // 
-            mnuGestion.DropDownItems.AddRange(new ToolStripItem[] { mnuArticulos, clientesToolStripMenuItem });
+            mnuGestion.DropDownItems.AddRange(new ToolStripItem[] { mnuArticulos, mnuClientes });
             mnuGestion.Name = "mnuGestion";
             mnuGestion.Size = new Size(59, 20);
             mnuGestion.Text = "Gestión";
@@ -85,11 +85,12 @@
             mnuArticulos.Text = "Artículos";
             mnuArticulos.Click += mnuArticulos_Click;
             // 
-            // clientesToolStripMenuItem
+            // mnuClientes
             // 
-            clientesToolStripMenuItem.Name = "clientesToolStripMenuItem";
-            clientesToolStripMenuItem.Size = new Size(180, 22);
-            clientesToolStripMenuItem.Text = "Clientes";
+            mnuClientes.Name = "mnuClientes";
+            mnuClientes.Size = new Size(180, 22);
+            mnuClientes.Text = "Clientes";
+            mnuClientes.Click += mnuClientes_Click;
             // 
             // ventasToolStripMenuItem
             // 
@@ -132,7 +133,6 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Almacén El Turco";
             WindowState = FormWindowState.Maximized;
-            Load += FrmPrincipal_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             statusStrip1.ResumeLayout(false);
@@ -149,7 +149,7 @@
         private ToolStripMenuItem salirToolStripMenuItem;
         private ToolStripMenuItem mnuGestion;
         private ToolStripMenuItem mnuArticulos;
-        private ToolStripMenuItem clientesToolStripMenuItem;
+        private ToolStripMenuItem mnuClientes;
         private ToolStripMenuItem ventasToolStripMenuItem;
         private ToolStripMenuItem facturarToolStripMenuItem;
         private StatusStrip statusStrip1;

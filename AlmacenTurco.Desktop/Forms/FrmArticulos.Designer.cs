@@ -1,4 +1,4 @@
-﻿namespace AlmacenTurco.Desktop
+﻿namespace AlmacenTurco.Desktop.Forms
 {
     partial class FrmArticulos
     {
@@ -78,6 +78,7 @@
             btnBuscar.TabIndex = 2;
             btnBuscar.Text = "Buscar";
             btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
             // 
             // lblCodigo
             // 
@@ -151,6 +152,7 @@
             btnNuevo.TabIndex = 11;
             btnNuevo.Text = "Nuevo";
             btnNuevo.UseVisualStyleBackColor = true;
+            btnNuevo.Click += btnNuevo_Click;
             // 
             // btnGuardar
             // 
@@ -160,6 +162,7 @@
             btnGuardar.TabIndex = 12;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.Click += btnGuardar_Click;
             // 
             // btnActualizar
             // 
@@ -169,6 +172,7 @@
             btnActualizar.TabIndex = 13;
             btnActualizar.Text = "Actualizar";
             btnActualizar.UseVisualStyleBackColor = true;
+            btnActualizar.Click += btnActualizar_Click;
             // 
             // btnEliminar
             // 
@@ -178,6 +182,7 @@
             btnEliminar.TabIndex = 14;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnLimpiar
             // 
@@ -242,6 +247,8 @@
             dgvArticulos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvArticulos.Size = new Size(798, 206);
             dgvArticulos.TabIndex = 0;
+            dgvArticulos.CellClick += dgvArticulos_CellClick;
+            dgvArticulos.CellContentClick += dgvArticulos_CellContentClick;
             // 
             // FrmArticulos
             // 

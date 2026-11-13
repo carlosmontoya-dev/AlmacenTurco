@@ -2,8 +2,9 @@
 using System;
 using System.Windows.Forms;
 using AlmacenTurco.Desktop.Services;
+using AlmacenTurco.Desktop.Forms;
 
-namespace AlmacenTurco.Desktop
+namespace AlmacenTurco.Desktop.Forms
 {
     public partial class FrmPrincipal : Form
     {
@@ -34,16 +35,26 @@ namespace AlmacenTurco.Desktop
             mnuGestion.Visible = _rol == "Administrador";
         }
 
-        private void FrmPrincipal_Load(object sender, EventArgs e)
-        {
-        }
-
         private void mnuArticulos_Click(object sender, EventArgs e)
         {
             var formulario = new FrmArticulos(_api, _rol);
 
             formulario.MdiParent = this;
             formulario.Show();
+        }
+
+        private void mnuClientes_Click(object sender, EventArgs e)
+        {
+            var frmExistente = this.MdiChildren.OfType<FrmClientes>().FirstOrDefault();
+            if (frmExistente != null)
+            {
+                frmExistente.Activate();
+                return;
+            }
+
+            FrmClientes frm = new FrmClientes(_api, _rol);
+            frm.MdiParent = this;
+            frm.Show();
         }
     }
 }

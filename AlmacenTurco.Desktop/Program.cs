@@ -1,4 +1,4 @@
-namespace AlmacenTurco.Desktop
+namespace AlmacenTurco.Desktop.Forms
 {
     internal static class Program
     {

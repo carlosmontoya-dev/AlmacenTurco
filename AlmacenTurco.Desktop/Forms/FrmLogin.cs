@@ -1,6 +1,6 @@
 using AlmacenTurco.Desktop.Services;
 
-namespace AlmacenTurco.Desktop
+namespace AlmacenTurco.Desktop.Forms
 {
     public partial class FrmLogin : Form
     {
@@ -59,5 +59,6 @@ namespace AlmacenTurco.Desktop
                     MessageBoxIcon.Error);
             }
         }
+
     }
 }
