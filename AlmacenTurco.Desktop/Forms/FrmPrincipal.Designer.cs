@@ -36,7 +36,7 @@
             mnuArticulos = new ToolStripMenuItem();
             mnuClientes = new ToolStripMenuItem();
             ventasToolStripMenuItem = new ToolStripMenuItem();
-            facturarToolStripMenuItem = new ToolStripMenuItem();
+            mnuFacturar = new ToolStripMenuItem();
             statusStrip1 = new StatusStrip();
             lblSesion = new ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
@@ -81,29 +81,30 @@
             // mnuArticulos
             // 
             mnuArticulos.Name = "mnuArticulos";
-            mnuArticulos.Size = new Size(180, 22);
+            mnuArticulos.Size = new Size(121, 22);
             mnuArticulos.Text = "Artículos";
             mnuArticulos.Click += mnuArticulos_Click;
             // 
             // mnuClientes
             // 
             mnuClientes.Name = "mnuClientes";
-            mnuClientes.Size = new Size(180, 22);
+            mnuClientes.Size = new Size(121, 22);
             mnuClientes.Text = "Clientes";
             mnuClientes.Click += mnuClientes_Click;
             // 
             // ventasToolStripMenuItem
             // 
-            ventasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { facturarToolStripMenuItem });
+            ventasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuFacturar });
             ventasToolStripMenuItem.Name = "ventasToolStripMenuItem";
             ventasToolStripMenuItem.Size = new Size(53, 20);
             ventasToolStripMenuItem.Text = "Ventas";
             // 
-            // facturarToolStripMenuItem
+            // mnuFacturar
             // 
-            facturarToolStripMenuItem.Name = "facturarToolStripMenuItem";
-            facturarToolStripMenuItem.Size = new Size(117, 22);
-            facturarToolStripMenuItem.Text = "Facturar";
+            mnuFacturar.Name = "mnuFacturar";
+            mnuFacturar.Size = new Size(180, 22);
+            mnuFacturar.Text = "Facturar";
+            mnuFacturar.Click += mnuFacturar_Click_1;
             // 
             // statusStrip1
             // 
@@ -151,7 +152,7 @@
         private ToolStripMenuItem mnuArticulos;
         private ToolStripMenuItem mnuClientes;
         private ToolStripMenuItem ventasToolStripMenuItem;
-        private ToolStripMenuItem facturarToolStripMenuItem;
+        private ToolStripMenuItem mnuFacturar;
         private StatusStrip statusStrip1;
         private ToolStripStatusLabel lblSesion;
     }

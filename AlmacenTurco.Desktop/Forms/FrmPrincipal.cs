@@ -56,6 +56,20 @@ namespace AlmacenTurco.Desktop.Forms
             frm.MdiParent = this;
             frm.Show();
         }
+
+        private void mnuFacturar_Click_1(object sender, EventArgs e)
+        {
+            var frmExistente = this.MdiChildren.OfType<FrmFacturacion>().FirstOrDefault();
+            if (frmExistente != null)
+            {
+                frmExistente.Activate();
+                return;
+            }
+
+            FrmFacturacion frm = new FrmFacturacion(_api);
+            frm.MdiParent = this;
+            frm.Show();
+        }
     }
 }
 
