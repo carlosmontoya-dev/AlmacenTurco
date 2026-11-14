@@ -1,0 +1,97 @@
+﻿@page "/"
+@inject WebApiService Api
+
+<PageTitle>Almacén El Turco - Inicio y Consulta</PageTitle>
+
+<h3>Almacén El Turco - Portal Web</h3>
+
+@if (!Api.EstaAutenticado)
+{
+    <div class="card p-3 mb-4" style="max-width: 400px;">
+        <h5>Iniciar Sesión</h5>
+        <div class="mb-2">
+            <label>Usuario:</label>
+            <input class="form-control" @bind="usuario" />
+        </div>
+        <div class="mb-2">
+            <label>Clave:</label>
+            <input type="password" class="form-control" @bind="clave" />
+        </div>
+        <button class="btn btn-primary" @onclick="IniciarSesion">Ingresar</button>
+        @if (!string.IsNullOrEmpty(errorLogin))
+        {
+            <div class="text-danger mt-2">@errorLogin</div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info d-flex justify-content-between align-items-center">
+        <span>Bienvenido, <strong>@Api.UsuarioActual</strong> (Rol: @Api.RolActual)</span>
+        <button class="btn btn-sm btn-outline-danger" @onclick="Salir">Cerrar Sesión</button>
+    </div>
+
+    <h4>Consulta de Artículos</h4>
+    <div class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input class="form-control" placeholder="Buscar por código o nombre..." @bind="filtro" @bind:event="oninput" />
+        </div>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ArticulosFiltrados)
+            {
+                <tr>
+                    <td>@item.Codigo</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Precio.ToString("C2")</td>
+                    <td>@item.Stock</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private string usuario = "";
+    private string clave = "";
+    private string errorLogin = "";
+    private string filtro = "";
+    private List<ArticuloModel> articulos = new();
+
+    private IEnumerable<ArticuloModel> ArticulosFiltrados =>
+        string.IsNullOrWhiteSpace(filtro)
+            ? articulos
+            : articulos.Where(a => a.Codigo.Contains(filtro, StringComparison.OrdinalIgnoreCase)
+                                || a.Nombre.Contains(filtro, StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Api.EstaAutenticado)
+            articulos = await Api.ObtenerArticulosAsync();
+    }
+
+    private async Task IniciarSesion()
+    {
+        errorLogin = "";
+        if (await Api.LoginAsync(usuario, clave))
+            articulos = await Api.ObtenerArticulosAsync();
+        else
+            errorLogin = "Usuario o clave incorrectos.";
+    }
+
+    private void Salir()
+    {
+        Api.CerrarSesion();
+        articulos.Clear();
+    }
+}

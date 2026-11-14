@@ -1,0 +1,105 @@
+﻿@page "/articulos"
+@inject WebApiService Api
+
+<PageTitle>Vista de Artículos</PageTitle>
+
+<h3>Gestión y Vista de Inventario</h3>
+
+@if (!Api.EstaAutenticado)
+{
+    <div class="alert alert-warning">Inicia sesión en Inicio para gestionar artículos.</div>
+}
+else
+{
+    @if (Api.RolActual == "Administrador")
+    {
+        <div class="card p-3 mb-3">
+            <h6>@(editando ? "Editar Artículo" : "Nuevo Artículo")</h6>
+            <div class="row g-2">
+                <div class="col-md-2">
+                    <input class="form-control" placeholder="Código" @bind="actual.Codigo" disabled="@editando" />
+                </div>
+                <div class="col-md-4">
+                    <input class="form-control" placeholder="Nombre" @bind="actual.Nombre" />
+                </div>
+                <div class="col-md-2">
+                    <input type="number" class="form-control" placeholder="Precio" @bind="actual.Precio" />
+                </div>
+                <div class="col-md-2">
+                    <input type="number" class="form-control" placeholder="Stock" @bind="actual.Stock" />
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-success w-100" @onclick="Guardar">Guardar</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <table class="table table-bordered">
+        <thead class="table-secondary">
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                @if (Api.RolActual == "Administrador")
+                {
+                    <th>Acciones</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in lista)
+            {
+                <tr>
+                    <td>@a.Codigo</td>
+                    <td>@a.Nombre</td>
+                    <td>@a.Precio.ToString("C2")</td>
+                    <td>@a.Stock</td>
+                    @if (Api.RolActual == "Administrador")
+                    {
+                        <td>
+                            <button class="btn btn-sm btn-warning me-1" @onclick="() => Editar(a)">Editar</button>
+                            <button class="btn btn-sm btn-danger" @onclick="() => Eliminar(a.Codigo)">Eliminar</button>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<ArticuloModel> lista = new();
+    private ArticuloModel actual = new();
+    private bool editando = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Api.EstaAutenticado)
+            lista = await Api.ObtenerArticulosAsync();
+    }
+
+    private void Editar(ArticuloModel item)
+    {
+        actual = new ArticuloModel { Codigo = item.Codigo, Nombre = item.Nombre, Precio = item.Precio, Stock = item.Stock };
+        editando = true;
+    }
+
+    private async Task Guardar()
+    {
+        bool ok = editando ? await Api.ActualizarArticuloAsync(actual) : await Api.CrearArticuloAsync(actual);
+        if (ok)
+        {
+            actual = new();
+            editando = false;
+            lista = await Api.ObtenerArticulosAsync();
+        }
+    }
+
+    private async Task Eliminar(string codigo)
+    {
+        if (await Api.EliminarArticuloAsync(codigo))
+            lista = await Api.ObtenerArticulosAsync();
+    }
+}

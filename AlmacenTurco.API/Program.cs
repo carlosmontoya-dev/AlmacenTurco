@@ -7,10 +7,11 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// 1. Registrar el servicio CORS
+builder.Services.AddCors();
 
 builder.Services.AddDbContext<AlmacenTurcoContext>(options =>
     options.UseSqlServer(
@@ -43,7 +44,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-builder.Services.AddAuthorization(); 
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -54,6 +55,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// 2. Habilitar CORS antes de Authentication y Authorization
+app.UseCors(x => x
+    .AllowAnyMethod()
+    .AllowAnyHeader()
+    .SetIsOriginAllowed(origin => true)
+    .AllowCredentials());
 
 app.UseAuthentication();
 app.UseAuthorization();

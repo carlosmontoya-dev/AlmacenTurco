@@ -2,4 +2,5 @@
   <Project Path="AlmacenTurco.API/AlmacenTurco.API.csproj" />
   <Project Path="AlmacenTurco.Data/AlmacenTurco.Data.csproj" />
   <Project Path="AlmacenTurco.Desktop/AlmacenTurco.Desktop.csproj" />
+  <Project Path="AlmacenTurco.Web/AlmacenTurco.Web.csproj" Id="68e916c9-fac6-4f69-9884-e447771a4810" />
 </Solution>

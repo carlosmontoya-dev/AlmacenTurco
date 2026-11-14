@@ -1,0 +1,96 @@
+﻿@page "/facturas"
+@inject WebApiService Api
+
+<PageTitle>Facturas - Maestro Detalle</PageTitle>
+
+<h3>Historial de Facturas (Maestro - Detalle)</h3>
+
+@if (!Api.EstaAutenticado)
+{
+    <div class="alert alert-warning">Inicia sesión en la página de Inicio para ver las facturas.</div>
+}
+else
+{
+    <div class="row">
+        <!-- MAESTRO: Lista de Facturas -->
+        <div class="col-md-6">
+            <h5>Facturas Emitidas (Maestro)</h5>
+            <table class="table table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th># Factura</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in facturas)
+                    {
+                        <tr class="@(facturaSeleccionada?.Factura.IdFactura == f.IdFactura ? "table-primary" : "")">
+                            <td>@f.IdFactura</td>
+                            <td>@f.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@f.IdentificacionCliente</td>
+                            <td>@f.Total.ToString("C2")</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" @onclick="() => VerDetalle(f.IdFactura)">Ver Detalle</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- DETALLE: Artículos de la Factura Seleccionada -->
+        <div class="col-md-6">
+            <h5>Detalle de la Factura Seleccionada</h5>
+            @if (facturaSeleccionada == null)
+            {
+                <p class="text-muted">Haz clic en "Ver Detalle" sobre cualquier factura.</p>
+            }
+            else
+            {
+                <div class="card p-3">
+                    <p><strong>Factura N°:</strong> @facturaSeleccionada.Factura.IdFactura | <strong>Cliente:</strong> @facturaSeleccionada.Factura.IdentificacionCliente</p>
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>Código Artículo</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in facturaSeleccionada.Detalles)
+                            {
+                                <tr>
+                                    <td>@d.CodigoArticulo</td>
+                                    <td>@d.Cantidad</td>
+                                    <td>@d.Subtotal.ToString("C2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <h6 class="text-end">Total Factura: @facturaSeleccionada.Factura.Total.ToString("C2")</h6>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private List<FacturaResumenModel> facturas = new();
+    private FacturaDetalleCompletoModel? facturaSeleccionada;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Api.EstaAutenticado)
+            facturas = await Api.ObtenerFacturasAsync();
+    }
+
+    private async Task VerDetalle(int idFactura)
+    {
+        facturaSeleccionada = await Api.ObtenerFacturaDetalleAsync(idFactura);
+    }
+}

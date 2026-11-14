@@ -32,7 +32,10 @@ namespace AlmacenTurco.Desktop.Services
             var respuesta = await _http.PostAsJsonAsync("api/auth/login", datos);
 
             if (!respuesta.IsSuccessStatusCode)
-                return null;
+            {
+                string detalle = await respuesta.Content.ReadAsStringAsync();
+                throw new Exception($"Código {(int)respuesta.StatusCode}: {detalle}");
+            }
 
             var resultado = await respuesta.Content.ReadFromJsonAsync<LoginResponse>();
 
