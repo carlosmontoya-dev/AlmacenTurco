@@ -8,7 +8,7 @@ builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
 // Cambia 7188 por el puerto HTTPS real de tu AlmacenTurco.API
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://api-almacenturco-montoya-afhxg9ewaja8ducc.brazilsouth-01.azurewebsites.net/") });
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://localhost:7143/") });
 builder.Services.AddScoped<WebApiService>();
 
 await builder.Build().RunAsync();

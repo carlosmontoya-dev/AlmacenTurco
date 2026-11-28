@@ -23,7 +23,7 @@ namespace AlmacenTurco.Desktop.Forms
 
             try
             {
-                var api = new ApiService("https://api-almacenturco-montoya-afhxg9ewaja8ducc.brazilsouth-01.azurewebsites.net/");
+                var api = new ApiService("https://localhost:7143/");
 
                 var resultado = await api.Login(usuario, clave);
 
